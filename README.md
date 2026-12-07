@@ -91,7 +91,7 @@ $$
 $C$ 的性质：
 
 - **对称**：$C^\top=C$；
-- **半正定**：对任意 $\mathbf w$，$\mathbf w^\top C\mathbf w=\frac1{n-1}\|X\mathbf w\|^2\ge0$。
+- **半正定**：对任意 $\mathbf w$，$\mathbf w^\top C\mathbf w=\frac1{n-1}\Vert X\mathbf w\Vert^2\ge0$。
 
 因此 $C$ 的特征值都是非负实数，特征向量可以取成两两正交（谱定理）。对应代码：`covMat = cov(meanRemoved, rowvar=0)`。
 
@@ -208,7 +208,7 @@ $$
 4. **误差平方长度**：
 
    $$
-   \|\mathbf e\|^2=\mathbf e^\top\mathbf e=\sum_{i=k+1}^d\sum_{j=k+1}^d z_iz_j\,\mathbf v_i^\top\mathbf v_j=\sum_{i=k+1}^d z_i^2
+   \Vert\mathbf e\Vert^2=\mathbf e^\top\mathbf e=\sum_{i=k+1}^d\sum_{j=k+1}^d z_iz_j\,\mathbf v_i^\top\mathbf v_j=\sum_{i=k+1}^d z_i^2
    $$
 
    因为 $\mathbf v_i^\top\mathbf v_j$ 在 $i=j$ 时为 1，$i\ne j$ 时为 0，交叉项全部消失（高维勾股定理）。
@@ -216,7 +216,7 @@ $$
 5. **对样本取平均**：
 
    $$
-   \frac1{n-1}\sum_{s=1}^n\|\mathbf e_s\|^2=\sum_{i=k+1}^d\Big[\frac1{n-1}\sum_s z_{si}^2\Big]=\sum_{i=k+1}^d\lambda_i
+   \frac1{n-1}\sum_{s=1}^n\Vert\mathbf e_s\Vert^2=\sum_{i=k+1}^d\Big[\frac1{n-1}\sum_s z_{si}^2\Big]=\sum_{i=k+1}^d\lambda_i
    $$
 
    方括号正是第 $i$ 个主成分上的投影方差，由 4.2 节它等于 $\lambda_i$。
